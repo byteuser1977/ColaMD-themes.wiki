@@ -49,9 +49,9 @@ A sibling `template.json` is authoritative when present:
     "sans_cn": "\"Noto Sans SC\", sans-serif"
   },
   "scheme": "light",
-  "density": "comfortable",
-  "formality": "formal",
-  "mood": "quiet"
+  "density": "low",
+  "formality": "high",
+  "mood": ["quiet"]
 }
 ```
 
@@ -61,9 +61,9 @@ A sibling `template.json` is authoritative when present:
 | `typography.display` / `body` / `mono` | Base font stacks |
 | `typography.serif_cn` / `sans_cn` | CJK fallbacks |
 | `scheme` | Light or dark slide palette |
-| `density` | Slide spacing and page padding |
-| `formality` | Kicker and chrome tone |
-| `mood` | `bold`, `quiet`, or `tech`; tunes the per-layout token ladder |
+| `density` | `low` or `high`; other values use the default slide spacing and page padding |
+| `formality` | Reserved metadata field; currently does not affect slide tokens |
+| `mood` | String array such as `["bold"]`, `["quiet"]`, or `["tech"]`; tunes the per-layout token ladder |
 
 Colors come from the template's `:root` custom properties. Semantic token names match first; luminance and saturation heuristics are the fallback. The palette is sanitized to satisfy luminance ordering (SL-04) and contrast rules (CR-02).
 
@@ -74,7 +74,7 @@ cthemes from-docx report.docx --name corporate
 cthemes from-pdf paper.pdf --name academic
 ```
 
-- DOCX extraction uses mammoth and maps heading levels, table styles, and code blocks to theme variables.
+- DOCX extraction uses mammoth and maps heading levels, table styles, and code blocks to theme variables. `mammoth` is a development dependency, so a globally installed CLI needs the package's dependencies installed in the current project (for example, `npm install` in a checkout) before `from-docx` or DOCX auto-detection can load it.
 - PDF extraction uses layered heuristics on extracted text; it is intentionally conservative because PDFs carry less semantic style information than DOCX.
 
 ## Auto-detection
