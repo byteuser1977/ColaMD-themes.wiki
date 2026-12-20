@@ -66,7 +66,8 @@ Selection is persisted to `~/.colamd-themes/dsh-ui.json`.
 
 ## Compatibility
 
-- **Optional peer** — `@deepseek-ai/dsh-skill` is declared as an optional peer covering the 0.2.x release-candidate line. dsh-market validates it against the DSH runtime version, so standalone `npm install` is unaffected.
+- **Explicit DSH engines** — `engines.dsh` declares `>=0.2.0-rc <0.4.0-0`; the official DSH install gate evaluates `engines.dsh` first (prereleases included, so 0.3.0 alpha/rc/stable all pass) and ignores peer requirements, while standalone `npm install` is unaffected.
+- **Optional peer fallback** — `@deepseek-ai/dsh-skill` remains declared as an optional peer covering the 0.2.0-rc → 0.4.0 window (`^0.2.0-rc || … || ^0.3.0-alpha || >=0.2.0 <0.4.0-0`) for older gates and markets that only inspect `peerDependencies`.
 - **Stable constants only** — the runtime consumes `BUNDLED_SKILL_RANK` and tolerates skill-service protocol drift with warnings instead of blocking profile load.
 - **Renderer compatibility** — the same compat layer probes `@bytechain.cn/colamd` version, `themes/contract.json`, and the export API surface.
 
